@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "sonnet",
+  "version": "0.1.0",
+  "name": "Sonnet",
+  "description": "Sonnet client: base finder and seed ESP.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.sonnet.SonnetClient"] },
+  "depends": { "fabric-api": "*" }
+}
