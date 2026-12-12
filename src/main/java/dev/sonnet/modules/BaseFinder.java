@@ -1,6 +1,5 @@
 package dev.sonnet.modules;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -35,9 +34,8 @@ public class BaseFinder extends Module {
         }
         ChunkPos cp = chunk.getPos();
         if (score >= threshold) {
-            if (flagged.put(cp, score) == null && mc.gui != null)
-                mc.gui.chat.addClientSystemMessage(net.minecraft.network.chat.Component.literal(
-                    "[Sonnet] Possible base at " + cp.getMinBlockX() + ", " + cp.getMinBlockZ() + " (score " + score + ")"));
+            if (flagged.put(cp, score) == null)
+                System.out.println("[Sonnet] Possible base at " + cp.getMinBlockX() + ", " + cp.getMinBlockZ() + " (score " + score + ")");
         } else flagged.remove(cp);
     }
 
