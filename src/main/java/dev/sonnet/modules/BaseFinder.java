@@ -36,7 +36,7 @@ public class BaseFinder extends Module {
         ChunkPos cp = chunk.getPos();
         if (score >= threshold) {
             if (flagged.put(cp, score) == null && mc.gui != null)
-                mc.gui.getChat().addMessage(net.minecraft.network.chat.Component.literal(
+                mc.gui.chat.addClientSystemMessage(net.minecraft.network.chat.Component.literal(
                     "[Sonnet] Possible base at " + cp.getMinBlockX() + ", " + cp.getMinBlockZ() + " (score " + score + ")"));
         } else flagged.remove(cp);
     }
