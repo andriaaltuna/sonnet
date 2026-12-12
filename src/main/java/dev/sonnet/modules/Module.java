@@ -1,7 +1,6 @@
-package dev.sonnet.modules;
+       package dev.sonnet.modules;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 
 public abstract class Module {
     protected static final Minecraft mc = Minecraft.getInstance();
@@ -14,7 +13,6 @@ public abstract class Module {
         if (on == enabled) return;
         enabled = on;
         if (on) onEnable(); else onDisable();
-        if (mc.gui != null) mc.gui.setOverlayMessage(Component.literal("[Sonnet] " + name + (on ? " on" : " off")), false);
     }
     public void onEnable() {}
     public void onDisable() {}
