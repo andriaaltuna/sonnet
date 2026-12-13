@@ -10,6 +10,8 @@ public final class Hud {
         Minecraft mc = Minecraft.getInstance();
         var font = mc.font;
         g.text(font, "Sonnet", 6, 6, Theme.accent(0), true);
+        if (Modules.INFO.isEnabled() && mc.player != null)
+            g.text(font, String.format("XYZ %.0f %.0f %.0f", mc.player.getX(), mc.player.getY(), mc.player.getZ()), 6, 18, Theme.TEXT, true);
         int y = 6;
         for (Module m : Modules.ALL) {
             if (!m.isEnabled()) continue;

@@ -1,4 +1,4 @@
-       package dev.sonnet.modules;
+package dev.sonnet.modules;
 
 import net.minecraft.client.Minecraft;
 
