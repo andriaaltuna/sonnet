@@ -1,7 +1,6 @@
 package dev.sonnet.modules;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -41,7 +40,7 @@ public class OreEsp extends Module {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int dx = -radius; dx <= radius && budget > 0; dx++) for (int dz = -radius; dz <= radius && budget > 0; dz++) {
             int cx = pcx + dx, cz = pcz + dz;
-            long key = ChunkPos.asLong(cx, cz);
+            long key = ((long) cx << 32) | (cz & 0xFFFFFFFFL);
             if (scanned.contains(key) || !mc.level.getChunkSource().hasChunk(cx, cz)) continue;
             LevelChunk chunk = mc.level.getChunk(cx, cz);
             for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) for (int y = -64; y < 128; y++) {
